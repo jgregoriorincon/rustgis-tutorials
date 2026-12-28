@@ -26,7 +26,7 @@ The sync picks up channel videos whose title mentions RustGIS and ends in a less
 `(6.17)`. It needs [yt-dlp](https://github.com/yt-dlp/yt-dlp) or uv. It fetches only videos that
 are missing or whose title or lesson number changed; add `--all` to refresh the others too. The
 workflow does that once, two days after each RustGIS release, so a changed description reaches
-the site then.
+the site then. If some video cannot be read, the next run tries again.
 
 A video that replaces another one (same lesson number) takes over the old page's slug, so its URL
 stays, and the old video is dropped from the site.

@@ -49,8 +49,11 @@ jobs:
             && [ "$(date -u +%s)" -ge $(( $(date -u -d "$published" +%s) + 172800 )) ]; then
             all="--all"
           fi
-          python3 scripts/sync_videos.py $all --cache .cache/videos.json
-          if [ -n "$all" ]; then echo "$tag" > .cache/refreshed; fi
+          status=0
+          python3 scripts/sync_videos.py $all --cache .cache/videos.json || status=$?
+          # 3: the refresh missed some video. Publish what there is and try again next run.
+          if [ "$status" != 0 ] && [ "$status" != 3 ]; then exit "$status"; fi
+          if [ -n "$all" ] && [ "$status" = 0 ]; then echo "$tag" > .cache/refreshed; fi
           python3 scripts/build_pages.py
           git diff --stat
       - name: Build the site with Zensical
